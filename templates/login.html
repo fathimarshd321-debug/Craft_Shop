@@ -1,0 +1,94 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="login-wrapper">
+    <div class="login-box">
+
+        <h2>WELCOME TO CRAFTED.co</h2>
+        <p class="subtitle">Login to continue</p>
+
+        {% if error %}
+            <p class="error">{{ error }}</p>
+        {% endif %}
+
+        <form method="POST" action="/login">
+
+            <select name="role" required style="
+                width:100%; 
+                padding:10px; 
+                margin-bottom:15px;
+                border-radius:8px; 
+                border:1px solid #ccc;
+                font-size:14px;">
+                <option value="" disabled selected>-- Select Role --</option>
+                <option value="admin">👑 Admin</option>
+                <option value="artisan">🎨 Artisan</option>
+                <option value="user">🛍 User</option>
+            </select>
+
+            <input type="text" name="username" placeholder="Username" required>
+            <input type="password" name="password" placeholder="Password" required>
+
+            <button type="submit">Login</button>
+
+        </form>
+
+        <p style="margin-top:15px; font-size:13px; color:rgba(128, 128, 128, 0.311);">
+            Demo — Admin: <b>admin/1234</b> | Artisan: <b>artisan/1234</b> | User: <b>user/1234</b>
+        </p>
+
+        <p style="margin-top:10px; font-size:13px; color:rgb(33, 22, 3);">
+            New user? <a href="{{ url_for('register') }}">Register here</a>
+        </p>
+
+    </div>
+</div>
+
+<style>
+.login-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 85vh;
+
+    /* ---- BACKGROUND IMAGE ---- */
+    background-image: url('/static/images/pic3.webp');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    /* ---- REMOVE OLD GRADIENT ---- */
+}
+.login-box {
+    background: rgba(198, 185, 141, 0.459);
+    padding: 40px;
+    width: 380px;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+    text-align: center;
+}
+.login-box h2 { margin-bottom: 5px; }
+.subtitle { color: gray; margin-bottom: 20px; }
+input[type="text"],
+input[type="password"] {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 15px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    box-sizing: border-box;
+}
+button {
+    width: 100%;
+    padding: 10px;
+    border: none;
+    border-radius: 8px;
+    background: #6f4809;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+}
+button:hover { background: #b78012; }
+.error { color: red; margin-bottom: 10px; }
+</style>
+
+{% endblock %}

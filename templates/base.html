@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>CraftShop</title>
+    <style>
+        body {
+            font-family: Arial;
+            margin: 0;
+            padding: 0;
+        }
+        nav {
+            background: #b99a34;
+            padding: 15px;
+            text-align: center;
+        }
+        nav a {
+            color: rgb(39, 4, 4);
+            margin: 0 15px;
+            text-decoration: none;
+            font-size: 18px;        /* ← CHANGE SIZE HERE */
+            font-weight: bold;      /* ← MAKES TEXT BOLD */
+            letter-spacing: 1px;   /* ← SPACING BETWEEN LETTERS */
+        }
+        nav a:hover {
+            color: #f0a500;
+        }
+        button {
+            padding: 8px 15px;
+            background: blue;
+            color: white;
+            border: none;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+
+<nav>
+    <a href="{{ url_for('home') }}">HOME</a>
+    <a href="{{ url_for('product_list') }}">PRODUCTS</a>
+
+    {% if session.get('role') == 'artisan' %}
+        <a href="{{ url_for('artisan_dashboard') }}">SELLER PANEL</a>
+    {% endif %}
+
+    {% if session.get('role') == 'admin' %}
+        <a href="{{ url_for('admin_dashboard') }}">ADMIN PANEL</a>
+    {% endif %}
+
+    {% if session.get('role') == 'user' %}
+        <a href="{{ url_for('cart') }}">🛒 CART</a>
+    {% endif %}
+
+    {% if session.get('role') %}
+        <a href="{{ url_for('logout') }}">LOGOUT ({{ session.get('username') }})</a>
+    {% else %}
+        <a href="{{ url_for('login') }}">Login</a>
+    {% endif %}
+</nav>
+
+{% block content %}
+{% endblock %}
+
+</body>
+</html>

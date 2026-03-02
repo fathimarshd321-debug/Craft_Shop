@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div style="display:flex; justify-content:center; align-items:center; height:80vh;">
+
+    <div style="width:400px; padding:30px; border-radius:10px;
+                box-shadow:0 4px 10px rgba(0,0,0,0.1);
+                background:white; text-align:center;">
+
+        <h2 style="margin-bottom:20px;">Seller Panel</h2>
+        <p style="color:gray; margin-bottom:20px;">Hello, {{ username }} 👋</p>
+
+        {% if error %}
+            <p style="color:red; margin-bottom:15px;">{{ error }}</p>
+        {% endif %}
+
+        <form method="POST" action="{{ url_for('artisan_dashboard') }}">
+
+            <input type="text" name="name" placeholder="Product Name" required
+                   style="width:100%; padding:10px; margin-bottom:15px;
+                          border-radius:5px; border:1px solid #ccc; box-sizing:border-box;">
+
+            <input type="number" name="price" placeholder="Price (₹)" required
+                   style="width:100%; padding:10px; margin-bottom:20px;
+                          border-radius:5px; border:1px solid #ccc; box-sizing:border-box;">
+
+            <button type="submit"
+                    style="width:100%; padding:10px; border:none;
+                           background:#4CAF50; color:white;
+                           border-radius:5px; cursor:pointer;">
+                Add Product
+            </button>
+
+        </form>
+
+        <div style="margin-top:20px;">
+            <a href="{{ url_for('product_list') }}">
+                <button style="background:blue; color:white;
+                               border:none; padding:8px 15px;
+                               border-radius:5px; margin-right:10px;">
+                    View Products
+                </button>
+            </a>
+
+            <a href="{{ url_for('logout') }}">
+                <button style="background:gray; color:white;
+                               border:none; padding:8px 15px;
+                               border-radius:5px;">
+                    Logout
+                </button>
+            </a>
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

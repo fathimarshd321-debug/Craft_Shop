@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="login-wrapper">
+    <div class="login-box">
+
+        <h2>Create Account</h2>
+        <p class="subtitle">Register to join CraftShop</p>
+
+        {% if error %}
+            <p class="error">{{ error }}</p>
+        {% endif %}
+
+        <form method="POST" action="{{ url_for('register') }}">
+            <div class="role-select">
+                <label>
+                    <input type="radio" name="role" value="artisan" required>
+                    🎨 Artisan
+                </label>
+                <label>
+                    <input type="radio" name="role" value="user">
+                    🛍 User
+                </label>
+            </div>
+
+            <input type="text" name="username" placeholder="Choose Username" required>
+            <input type="password" name="password" placeholder="Choose Password" required>
+
+            <button type="submit">Register</button>
+        </form>
+
+        <p style="margin-top:15px; font-size:13px; color:gray;">
+            Already have an account? 
+            <a href="{{ url_for('login') }}">Login here</a>
+        </p>
+
+    </div>
+</div>
+
+<style>
+.login-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 85vh;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+}
+.login-box {
+    background: white;
+    padding: 40px;
+    width: 380px;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    text-align: center;
+}
+.login-box h2 { margin-bottom: 5px; }
+.subtitle { color: gray; margin-bottom: 20px; }
+.role-select {
+    display: flex;
+    justify-content: space-around;
+    margin-bottom: 20px;
+    font-size: 14px;
+}
+input[type="text"],
+input[type="password"] {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 15px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    box-sizing: border-box;
+}
+button {
+    width: 100%;
+    padding: 10px;
+    border: none;
+    border-radius: 8px;
+    background: #667eea;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+}
+button:hover { background: #5a67d8; }
+.error { color: red; margin-bottom: 10px; }
+</style>
+
+{% endblock %}
